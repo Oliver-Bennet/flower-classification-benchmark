@@ -1,0 +1,17 @@
+{
+  "experiment": "E8_sgd",
+  "checkpoint": "outputs/checkpoints/E8_sgd_best.pth",
+  "num_parameters": 415590,
+  "metrics": {
+    "accuracy": 0.30901077375122427,
+    "precision": 0.2391209904198046,
+    "recall": 0.23385114097867066,
+    "f1": 0.18865133791430885,
+    "macro_f1": 0.18865133791430885,
+    "weighted_f1": 0.2366233607031339,
+    "loss": 2.8442262064348123,
+    "inference_time_sec": 5.449529599995003,
+    "inference_time_per_image_ms": 2.668721645443194,
+    "num_samples": 2042
+  }
+}

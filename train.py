@@ -4,6 +4,8 @@ import argparse
 import json
 from pathlib import Path
 
+import matplotlib
+
 from datasets.flower_dataset import create_dataloaders, create_datasets, print_dataset_summary
 from engine.trainer import Trainer
 from initialization import apply_from_config
@@ -48,6 +50,7 @@ def parse_args():
 
 def main():
     args = parse_args()
+    matplotlib.use("Agg")  # The CLI saves figures without opening a window.
     cfg = load_config(args.config, args.experiment, args.experiments)
     ensure_dirs(cfg)
 

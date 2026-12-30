@@ -1,0 +1,17 @@
+{
+  "experiment": "E10_adamw",
+  "checkpoint": "outputs/checkpoints/E10_adamw_best.pth",
+  "num_parameters": 415590,
+  "metrics": {
+    "accuracy": 0.5127326150832517,
+    "precision": 0.47138096776619043,
+    "recall": 0.4722308613994586,
+    "f1": 0.4512263337206301,
+    "macro_f1": 0.4512263337206301,
+    "weighted_f1": 0.4812351414990682,
+    "loss": 1.818588530281732,
+    "inference_time_sec": 5.159207199991215,
+    "inference_time_per_image_ms": 2.5265461312395763,
+    "num_samples": 2042
+  }
+}

@@ -35,10 +35,11 @@ BENCHMARK_JSON = ROOT / "metadata" / "benchmark_summary.json"
 DATA_ROOT_CANDIDATES = [
     ROOT / "data" / "flowers",
     ROOT / "data" / "raw",
-    Path(r"D:\flower-classification-benchmark\data\flowers"),
 ]
 
 NUM_CLASSES = 102
+# ImageFolder assigns indices by sorting folder names as strings: 1, 10, 100, ...
+CLASS_FOLDERS = sorted(map(str, range(1, NUM_CLASSES + 1)))
 IMAGE_SIZE = 224
 TOP_K_DEFAULT = 5
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -64,7 +65,7 @@ DEMO_CFG: Dict[str, Any] = {
 }
 
 
-def load_json(path: Path) -> Optional[Dict[str, Any]]:
+def load_json(path: Path) -> Any:
     if not path.is_file():
         return None
     with open(path, encoding="utf-8") as f:
@@ -72,17 +73,18 @@ def load_json(path: Path) -> Optional[Dict[str, Any]]:
 
 
 def load_class_names() -> List[str]:
-    data = load_json(CLASS_JSON)
-    if data is not None and len(data) == NUM_CLASSES:
-        return list(data)
-
     if FLOWER_CSV.is_file():
         df = pd.read_csv(FLOWER_CSV)
         id_to_name = dict(zip(df["id"].astype(int), df["name"]))
-        folder_names = sorted(str(i) for i in range(NUM_CLASSES))
-        return [id_to_name[int(f)] for f in folder_names]
+        return [id_to_name[int(folder) - 1] for folder in CLASS_FOLDERS]
 
-    return [f"class_{i}" for i in range(NUM_CLASSES)]
+    data = load_json(CLASS_JSON)
+    if isinstance(data, list) and len(data) == NUM_CLASSES and all(
+        isinstance(name, str) and name for name in data
+    ):
+        return data
+
+    raise FileNotFoundError("Cần bảng tên của 102 lớp trong flower_info.csv hoặc class_names.json.")
 
 
 def resolve_data_root() -> Optional[Path]:
@@ -96,7 +98,7 @@ def find_sample_image(class_id: int | str, data_root: Optional[Path]) -> Optiona
     if data_root is None:
         return None
 
-    folder_name = str(int(class_id) + 1)          # thư mục thực tế là "0", "1", "10", ...
+    folder_name = str(int(class_id) + 1)
     candidates = []
 
     for split in ("train", "test", "valid", "val"):
@@ -230,7 +232,7 @@ if page == "Home":
     col1.metric("Accuracy", "67.38%")
     col2.metric("Macro F1", "64.00%")
     col3.metric("Parameters", "2.06M")
-    col4.metric("Inference", "2.76 ms")
+    col4.metric("Eval Time / Image", "2.76 ms")
 
     st.info("➡️ Vào trang **Predict** để thử nhận diện ảnh hoa của bạn.")
 
@@ -354,7 +356,7 @@ elif page == "Model Info":
         c1, c2, c3 = st.columns(3)
         c1.metric("Architecture", info.get("architecture", "—"))
         c2.metric("Parameters", info.get("parameters", "—"))
-        c3.metric("Inference", info.get("inference_ms", "—"))
+        c3.metric("Eval Time / Image", info.get("inference_ms", "—"))
 
         c4, c5, c6 = st.columns(3)
         c4.metric("Accuracy", info.get("accuracy", "—"))
@@ -397,7 +399,7 @@ elif page == "Model Info":
                     "Macro F1 (%)": a["macro_f1"],
                     "Params (M)": a["params_m"],
                     "Train (min)": a.get("training_time_min", "—"),
-                    "Inference (ms)": a["inference_ms"],
+                    "Eval Time (ms/img)": a["inference_ms"],
                     "Demo": "✅" if a.get("selected_for_demo") else "",
                 }
             )
@@ -407,7 +409,7 @@ elif page == "Model Info":
     else:
         st.markdown(
             """
-            | Model                | Accuracy | Macro F1 | Params | Inference / ảnh |
+            | Model                | Accuracy | Macro F1 | Params | Eval Time / ảnh |
             | -------------------- | -------- | -------- | ------ | --------------- |
             | E1 MLP               | 33.45%   | 28.30%   | 0.55M  | 13.90 ms        |
             | E2 CNN               | 51.57%   | 45.51%   | 0.42M  | 2.99 ms         |
@@ -455,10 +457,15 @@ elif page == "Dataset":
         df = pd.read_csv(FLOWER_CSV).sort_values("id")
         st.dataframe(df, use_container_width=True, hide_index=True, height=400)
     else:
-        names = load_class_names()
-        st.dataframe(
-            pd.DataFrame({"id": range(len(names)), "name": names}),
-            use_container_width=True,
-            hide_index=True,
-            height=400,
-        )
+        try:
+            names = load_class_names()
+        except FileNotFoundError as e:
+            st.warning(str(e))
+        else:
+            ids = [int(folder) - 1 for folder in CLASS_FOLDERS]
+            st.dataframe(
+                pd.DataFrame({"id": ids, "name": names}).sort_values("id"),
+                use_container_width=True,
+                hide_index=True,
+                height=400,
+            )

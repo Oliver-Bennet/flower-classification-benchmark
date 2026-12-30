@@ -1,0 +1,17 @@
+{
+  "experiment": "E12_kaiming",
+  "checkpoint": "outputs/checkpoints/E12_kaiming_best.pth",
+  "num_parameters": 415590,
+  "metrics": {
+    "accuracy": 0.5372184133202742,
+    "precision": 0.5112524075160222,
+    "recall": 0.5017400631512515,
+    "f1": 0.4800356554455003,
+    "macro_f1": 0.4800356554455003,
+    "weighted_f1": 0.5087984120580888,
+    "loss": 1.7929704364436614,
+    "inference_time_sec": 5.341822399990633,
+    "inference_time_per_image_ms": 2.615975710083562,
+    "num_samples": 2042
+  }
+}

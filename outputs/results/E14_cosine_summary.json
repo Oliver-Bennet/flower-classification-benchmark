@@ -1,0 +1,16 @@
+{
+  "experiment": "E14_cosine",
+  "model": "cnn",
+  "num_parameters": 415590,
+  "best_metric": 0.48374371541531,
+  "best_checkpoint": "outputs\\checkpoints\\E14_cosine_best.pth",
+  "total_training_time_sec": 668.5502543999992,
+  "device": "cuda",
+  "seed": 42,
+  "monitor": null,
+  "best_epoch": null,
+  "num_classes": 102,
+  "train_samples": 4102,
+  "val_samples": 2045,
+  "test_samples": 2042
+}

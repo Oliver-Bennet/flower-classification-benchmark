@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
+import matplotlib
 import torch
 import torch.nn as nn
 
@@ -28,6 +29,7 @@ def parse_args():
 
 def main():
     args = parse_args()
+    matplotlib.use("Agg")  # The CLI saves figures without opening a window.
     cfg = load_config(args.config, args.experiment, args.experiments)
     ensure_dirs(cfg)
     seed = cfg.get("project", {}).get("seed", 42)

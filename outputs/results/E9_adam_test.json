@@ -1,0 +1,17 @@
+{
+  "experiment": "E9_adam",
+  "checkpoint": "outputs/checkpoints/E9_adam_best.pth",
+  "num_parameters": 415590,
+  "metrics": {
+    "accuracy": 0.5137120470127327,
+    "precision": 0.4737405419289763,
+    "recall": 0.4734207319782947,
+    "f1": 0.452094756966694,
+    "macro_f1": 0.452094756966694,
+    "weighted_f1": 0.48252275830580077,
+    "loss": 1.8156880337624546,
+    "inference_time_sec": 5.223365900004865,
+    "inference_time_per_image_ms": 2.557965670913254,
+    "num_samples": 2042
+  }
+}

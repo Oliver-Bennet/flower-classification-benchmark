@@ -1,0 +1,17 @@
+{
+  "experiment": "E13_steplr",
+  "checkpoint": "outputs/checkpoints/E13_steplr_best.pth",
+  "num_parameters": 415590,
+  "metrics": {
+    "accuracy": 0.4642507345739471,
+    "precision": 0.44527016103402095,
+    "recall": 0.42590865526056154,
+    "f1": 0.4014292429506634,
+    "macro_f1": 0.4014292429506634,
+    "weighted_f1": 0.43030084982213324,
+    "loss": 2.054737041559322,
+    "inference_time_sec": 5.101076100007049,
+    "inference_time_per_image_ms": 2.498078403529407,
+    "num_samples": 2042
+  }
+}

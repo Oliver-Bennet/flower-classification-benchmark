@@ -1,0 +1,17 @@
+{
+  "experiment": "E11_xavier",
+  "checkpoint": "outputs/checkpoints/E11_xavier_best.pth",
+  "num_parameters": 415590,
+  "metrics": {
+    "accuracy": 0.5210577864838394,
+    "precision": 0.49416268471709,
+    "recall": 0.48176538287607995,
+    "f1": 0.4628468157536755,
+    "macro_f1": 0.4628468157536755,
+    "weighted_f1": 0.492741430412623,
+    "loss": 1.8115869416079022,
+    "inference_time_sec": 5.045718300010776,
+    "inference_time_per_image_ms": 2.470968805098323,
+    "num_samples": 2042
+  }
+}

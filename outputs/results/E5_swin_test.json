@@ -1,0 +1,17 @@
+{
+  "experiment": "E5_swin",
+  "checkpoint": "outputs/checkpoints/E5_swin_best.pth",
+  "num_parameters": 27597792,
+  "metrics": {
+    "accuracy": 0.0494613124387855,
+    "precision": 0.007528362851284562,
+    "recall": 0.035241888572483886,
+    "f1": 0.011454517687398538,
+    "macro_f1": 0.011454517687398538,
+    "weighted_f1": 0.01663886036708187,
+    "loss": 4.204435610047283,
+    "inference_time_sec": 12.102113800006919,
+    "inference_time_per_image_ms": 5.926598334969108,
+    "num_samples": 2042
+  }
+}

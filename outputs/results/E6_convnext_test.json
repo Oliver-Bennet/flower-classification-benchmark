@@ -1,0 +1,17 @@
+{
+  "experiment": "E6_convnext",
+  "checkpoint": "outputs/checkpoints/E6_convnext_best.pth",
+  "num_parameters": 27898566,
+  "metrics": {
+    "accuracy": 0.49069539666993145,
+    "precision": 0.47107388921625265,
+    "recall": 0.4705445658437236,
+    "f1": 0.4581200629107583,
+    "macro_f1": 0.4581200629107583,
+    "weighted_f1": 0.4784539390404112,
+    "loss": 2.0525749374206574,
+    "inference_time_sec": 22.002654900003108,
+    "inference_time_per_image_ms": 10.775051371206223,
+    "num_samples": 2042
+  }
+}

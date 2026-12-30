@@ -1,0 +1,17 @@
+{
+  "experiment": "E14_cosine",
+  "checkpoint": "outputs/checkpoints/E14_cosine_best.pth",
+  "num_parameters": 415590,
+  "metrics": {
+    "accuracy": 0.5137120470127327,
+    "precision": 0.47282235498476133,
+    "recall": 0.47329116012710004,
+    "f1": 0.4525940047627433,
+    "macro_f1": 0.4525940047627433,
+    "weighted_f1": 0.4824050722124984,
+    "loss": 1.8181953523581689,
+    "inference_time_sec": 5.063494500005618,
+    "inference_time_per_image_ms": 2.4796740940282165,
+    "num_samples": 2042
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "experiment": "E13_steplr",
+  "model": "cnn",
+  "num_parameters": 415590,
+  "best_metric": 0.4192017784611521,
+  "best_checkpoint": "outputs\\checkpoints\\E13_steplr_best.pth",
+  "total_training_time_sec": 666.3476928,
+  "device": "cuda",
+  "seed": 42,
+  "monitor": null,
+  "best_epoch": null,
+  "num_classes": 102,
+  "train_samples": 4102,
+  "val_samples": 2045,
+  "test_samples": 2042
+}

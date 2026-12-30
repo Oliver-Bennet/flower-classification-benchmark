@@ -1,0 +1,16 @@
+{
+  "experiment": "E6_convnext",
+  "model": "convnext",
+  "num_parameters": 27898566,
+  "best_metric": 0.4694266581601921,
+  "best_checkpoint": "outputs\\checkpoints\\E6_convnext_best.pth",
+  "total_training_time_sec": 2314.0909556001425,
+  "device": "cuda",
+  "seed": 42,
+  "monitor": null,
+  "best_epoch": null,
+  "num_classes": 102,
+  "train_samples": 4102,
+  "val_samples": 2045,
+  "test_samples": 2042
+}

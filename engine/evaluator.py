@@ -33,6 +33,11 @@ class Evaluator:
         criterion: Optional[nn.Module] = None,
         class_names: Optional[List[str]] = None,
     ) -> Dict[str, Any]:
+        """Evaluate the test loader and report elapsed time for the full batch loop.
+
+        The inference_time metrics include data loading, device transfers, the
+        forward pass, optional loss computation, and collecting predictions.
+        """
         self.model.eval()
         tracker = MetricTracker(
             num_classes=self.num_classes,
@@ -47,8 +52,9 @@ class Evaluator:
             labels = labels.to(self.device, non_blocking=True)
 
             with torch.amp.autocast(
-            "cuda",
-            enabled=self.use_amp,):
+                "cuda",
+                enabled=self.use_amp,
+            ):
                 logits = self.model(images)
                 loss = None
                 if criterion is not None:

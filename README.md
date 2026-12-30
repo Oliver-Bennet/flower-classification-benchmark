@@ -35,7 +35,7 @@ flower-classification-benchmark/
 ├── optimizers/               # Optimizer factory
 ├── schedulers/               # Scheduler factory
 ├── utils/                    # Config, checkpoint, seed, visualization
-└── outputs/                  # Checkpoint/log/result/figure, không commit
+└── outputs/                  # Checkpoint E3 và kết quả benchmark đã lưu
 ```
 
 ## Yêu cầu
@@ -47,17 +47,17 @@ flower-classification-benchmark/
 
 ## Cài đặt
 
-Clone repository và đi vào thư mục project:
+Clone repository hoặc giải nén gói mã nguồn. Chạy các lệnh bên dưới từ thư mục gốc dự án.
 
 ```bash
-git clone <YOUR_REPOSITORY_URL>
+git clone https://github.com/Oliver-Bennet/flower-classification-benchmark.git
 cd flower-classification-benchmark
 ```
 
 Cài môi trường và dependency bằng `uv`:
 
 ```bash
-uv sync
+uv sync --locked
 ```
 
 Kích hoạt môi trường ảo nếu cần:
@@ -69,14 +69,14 @@ Kích hoạt môi trường ảo nếu cần:
 Hoặc chạy trực tiếp mọi lệnh qua `uv run` mà không cần kích hoạt môi trường:
 
 ```bash
-uv run python train.py --experiment E2_cnn
+uv run python train.py --help
 ```
 
 ## Chuẩn bị dữ liệu
 
 Project sử dụng Flower Classification Dataset được cung cấp trên Kaggle:
 
-[Flower Classification Dataset – Kaggle](https://www.kaggle.com/datasets/shahriar26s/flower-classification-dataset?utm_source=chatgpt.com)
+[Flower Classification Dataset – Kaggle](https://www.kaggle.com/datasets/shahriar26s/flower-classification-dataset)
 
 Dataset phải có cấu trúc `ImageFolder` như sau:
 
@@ -91,20 +91,22 @@ data/flowers/
 │   ├── 1/
 │   └── 2/
 └── test/
-		├── 1/
-		└── 2/
+    ├── 1/
+    └── 2/
 ```
 
-Mỗi thư mục con là một class. Tên và thứ tự class phải giống nhau giữa `train`, `valid` và `test`. Dataset được đọc bởi `torchvision.datasets.ImageFolder`.
+Mỗi tập `train`, `valid` và `test` cần có đủ các thư mục lớp từ `1` đến `102`. `torchvision.datasets.ImageFolder` gán chỉ số theo thứ tự tên thư mục dạng chuỗi (`1`, `10`, `100`, …). Cột `id` trong `flower_info/flower_info.csv` bắt đầu từ 0, nên ID của thư mục `54` là `53` (`sunflower`).
 
-Đổi đường dẫn dataset trong `configs/config.yaml`:
+Đường dẫn mặc định trong `configs/config.yaml` được tính từ thư mục làm việc. Nếu đặt dữ liệu ở vị trí khác, sửa `data.root` cho phù hợp.
 
 ```yaml
 data:
-	root: "D:/flower-classification-benchmark/data/flowers"
+  root: "data/flowers"
 ```
 
 Project mặc định dùng ảnh `224 x 224`, 102 class và normalization theo ImageNet.
+
+Để chạy lại EDA, mở `notebooks/01_explore_data.ipynb` trong Jupyter hoặc VS Code với một kernel Python có các thư viện trong `pyproject.toml`. Notebook xuất bảng CSV vào `notebooks/outputs/`.
 
 ## Huấn luyện
 
@@ -159,15 +161,13 @@ python train.py \
 
 ## Đánh giá checkpoint
 
-Sau khi train, checkpoint tốt nhất thường nằm trong `outputs/checkpoints/`. Đánh giá trên test set bằng:
+Repo có sẵn checkpoint E3 tại `outputs/checkpoints/E3_cnn_transformer_best.pth`. Chuẩn bị đủ ba tập dữ liệu trước khi đánh giá. Lệnh sau dùng tên `E3_recheck` để giữ lại tệp kết quả gốc.
 
 ```bash
-python evaluate.py \
-	--checkpoint outputs/checkpoints/E2_cnn_best.pth \
-	--experiment E2_cnn
+uv run python evaluate.py --experiment E3_cnn_transformer --checkpoint outputs/checkpoints/E3_cnn_transformer_best.pth --name E3_recheck
 ```
 
-Kết quả được lưu trong `outputs/results/`, còn confusion matrix được lưu trong `outputs/figures/`.
+Kết quả được lưu trong `outputs/results/`, còn confusion matrix được lưu trong `outputs/figures/`. Chỉ số `inference_time_per_image_ms` lấy tổng thời gian của vòng đánh giá theo batch chia cho số ảnh. Phép đo gồm đọc và tiền xử lý ảnh, chuyển dữ liệu, chạy mô hình, tính loss và thu thập dự đoán.
 
 ## Kết quả đầu ra
 
@@ -183,16 +183,18 @@ outputs/
 ├── figures/
 │   └── <experiment>_curves.png
 └── results/
-		├── <experiment>_summary.json
-		└── <experiment>_test.json
+    ├── <experiment>_summary.json
+    └── <experiment>_test.json
 ```
 
-Các file dataset, checkpoint và output đã được thêm vào `.gitignore` vì thường rất lớn và không nên commit lên GitHub.
+Git bỏ qua dataset và các output mới sinh. Checkout của repo có sẵn checkpoint E3 cùng log, JSON và biểu đồ của benchmark.
 
 ## Chạy ứng dụng Streamlit
 
+Ba tập dữ liệu cần cho huấn luyện và đánh giá. Gallery dùng ảnh mẫu từ dữ liệu nếu có, còn Predict có thể nhận ảnh tải lên hoặc ảnh camera ngay cả khi máy chỉ có checkpoint và mã nguồn.
+
 ```bash
-streamlit run app.py
+uv run streamlit run app.py
 ```
 
 Ứng dụng có các chức năng:
@@ -203,7 +205,12 @@ streamlit run app.py
 - xem thông tin model
 - xem thông tin dataset
 
-Trước khi chạy app, cần bảo đảm các asset mà `app.py` tham chiếu tồn tại, gồm checkpoint, danh sách class, file thông tin hoa và metadata. Các đường dẫn này được khai báo ở phần `CONFIG` đầu file `app.py`.
+## Tệp bàn giao
+
+- Mã nguồn cùng `pyproject.toml`, `uv.lock`, `configs/`, `flower_info/` và `metadata/`.
+- Checkpoint `outputs/checkpoints/E3_cnn_transformer_best.pth` có trong repo. Báo cáo PDF được nộp riêng cho trường.
+- Log, kết quả JSON và biểu đồ của E1–E15 nằm trong `outputs/logs/`, `outputs/results/` và `outputs/figures/`. Muốn đánh giá lại E1, E2 hoặc E4–E15 cần lấy checkpoint tương ứng hoặc huấn luyện lại.
+- Link Kaggle và cấu trúc thư mục ở mục chuẩn bị dữ liệu để người nhận có thể chạy EDA, train và evaluate.
 
 ## Luồng xử lý
 

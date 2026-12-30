@@ -65,3 +65,7 @@ outputs/
 *.tmp
 *.temp
 *.bak
+
+# Local report-editing instructions
+/PROMPT_SUA_BAO_CAO_LATEX.md
+/*.pdf

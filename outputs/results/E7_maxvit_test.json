@@ -1,0 +1,17 @@
+{
+  "experiment": "E7_maxvit",
+  "checkpoint": "outputs/checkpoints/E7_maxvit_best.pth",
+  "num_parameters": 30455854,
+  "metrics": {
+    "accuracy": 0.5852105778648384,
+    "precision": 0.5599640460811592,
+    "recall": 0.5608637364996416,
+    "f1": 0.5466315427754869,
+    "macro_f1": 0.5466315427754869,
+    "weighted_f1": 0.5769684356493043,
+    "loss": 1.5448061378415487,
+    "inference_time_sec": 28.341523199997027,
+    "inference_time_per_image_ms": 13.879296376100406,
+    "num_samples": 2042
+  }
+}
